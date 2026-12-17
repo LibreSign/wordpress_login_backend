@@ -21,8 +21,7 @@ Integrate WordPress accounts with Nextcloud]]></description>
     <bugs>https://github.com/libresign/wordpress_login_backend/issues</bugs>
     <repository type="git">https://github.com/libresign/wordpress_login_backend</repository>
     <dependencies>
-        <php min-version="8.3"/>
-        <nextcloud min-version="32" max-version="35"/>
+        <nextcloud min-version="33" max-version="35"/>
     </dependencies>
     <commands>
         <command>OCA\WordPressLoginBackend\Command\LinkUsers</command>
