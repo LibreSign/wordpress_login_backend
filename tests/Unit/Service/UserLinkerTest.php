@@ -96,7 +96,7 @@ class UserLinkerTest extends TestCase {
 
     private function createGroup(string $groupId, array $memberIds, ?string $subAdminId): void {
         $members = array_map(fn (string $uid) => $this->user($uid), $memberIds);
-        $group = $this->createMock(IGroup::class);
+        $group = $this->createStub(IGroup::class);
         $group->method('getGID')->willReturn($groupId);
         $group->method('getUsers')->willReturn($members);
         $this->groups[] = $group;
@@ -107,7 +107,7 @@ class UserLinkerTest extends TestCase {
 
     private function user(string $uid): IUser {
         if (!isset($this->users[$uid])) {
-            $user = $this->createMock(IUser::class);
+            $user = $this->createStub(IUser::class);
             $user->method('getUID')->willReturn($uid);
             $this->users[$uid] = $user;
         }
@@ -115,7 +115,7 @@ class UserLinkerTest extends TestCase {
     }
 
     private function link(bool $dryRun): array {
-        $config = $this->createMock(IConfig::class);
+        $config = $this->createStub(IConfig::class);
         $config->method('getSystemValue')->willReturnMap([
             ['wordpress_dsn', '', 'sqlite:' . $this->databaseFile],
             ['wordpress_queries', [], []],
@@ -126,10 +126,10 @@ class UserLinkerTest extends TestCase {
             }
         });
         $groupManager = $this->createMock(IGroupManager::class);
-        $groupManager->method('search')->with('')->willReturn($this->groups);
-        $userManager = $this->createMock(IUserManager::class);
+        $groupManager->expects($this->atLeastOnce())->method('search')->with('')->willReturn($this->groups);
+        $userManager = $this->createStub(IUserManager::class);
         $userManager->method('get')->willReturnCallback(fn (string $uid) => $this->users[$uid] ?? null);
-        $subAdmin = $this->createMock(ISubAdmin::class);
+        $subAdmin = $this->createStub(ISubAdmin::class);
         $subAdmin->method('isSubAdminOfGroup')->willReturnCallback(
             fn (IUser $user, IGroup $group) => in_array([$user->getUID(), $group->getGID()], $this->subAdmins, true),
         );

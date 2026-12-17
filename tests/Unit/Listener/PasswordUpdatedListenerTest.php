@@ -124,7 +124,7 @@ class PasswordUpdatedListenerTest extends TestCase {
     }
 
     private function changePassword(string $uid, string $password, ?LoggerInterface $logger = null): void {
-        $config = $this->createMock(IConfig::class);
+        $config = $this->createStub(IConfig::class);
         $config->method('getSystemValue')->willReturnMap([
             ['wordpress_dsn', '', 'sqlite:' . $this->databaseFile],
             ['wordpress_queries', [], $this->queries],
@@ -134,10 +134,10 @@ class PasswordUpdatedListenerTest extends TestCase {
                 ? ($this->linkedLogins[$userId] ?? '')
                 : '',
         );
-        $user = $this->createMock(IUser::class);
+        $user = $this->createStub(IUser::class);
         $user->method('getUID')->willReturn($uid);
 
-        $listener = new PasswordUpdatedListener($config, new WordPressUsers($config), $logger ?? $this->createMock(LoggerInterface::class));
+        $listener = new PasswordUpdatedListener($config, new WordPressUsers($config), $logger ?? $this->createStub(LoggerInterface::class));
         $listener->handle(new PasswordUpdatedEvent($user, $password));
     }
 }

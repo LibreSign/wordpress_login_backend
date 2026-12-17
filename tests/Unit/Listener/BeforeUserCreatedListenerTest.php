@@ -70,19 +70,19 @@ class BeforeUserCreatedListenerTest extends TestCase {
     }
 
     private function createUser(?string $creatorUid, string $uid): void {
-        $config = $this->createMock(IConfig::class);
+        $config = $this->createStub(IConfig::class);
         $config->method('getSystemValue')->willReturnMap([
             ['wordpress_dsn', '', 'sqlite:' . $this->databaseFile],
             ['wordpress_queries', [], []],
         ]);
         $creator = null;
         if ($creatorUid !== null) {
-            $creator = $this->createMock(IUser::class);
+            $creator = $this->createStub(IUser::class);
             $creator->method('getUID')->willReturn($creatorUid);
         }
-        $userSession = $this->createMock(IUserSession::class);
+        $userSession = $this->createStub(IUserSession::class);
         $userSession->method('getUser')->willReturn($creator);
-        $groupManager = $this->createMock(IGroupManager::class);
+        $groupManager = $this->createStub(IGroupManager::class);
         $groupManager->method('isAdmin')->willReturnCallback(fn (string $userId) => in_array($userId, $this->admins, true));
         $groupManager->method('isDelegatedAdmin')->willReturnCallback(fn (string $userId) => in_array($userId, $this->delegatedAdmins, true));
 
