@@ -105,7 +105,7 @@ class UserBackendTest extends TestCase {
     }
 
     private function backend(): UserBackend {
-        $config = $this->createMock(IConfig::class);
+        $config = $this->createStub(IConfig::class);
         $config->method('getSystemValue')->willReturnMap([
             ['wordpress_dsn', '', 'sqlite:' . $this->databaseFile],
             ['wordpress_queries', [], []],
@@ -121,9 +121,9 @@ class UserBackendTest extends TestCase {
 
     private function nextcloudDatabase(): IDBConnection {
         $lowercaseUid = null;
-        $expression = $this->createMock(IExpressionBuilder::class);
+        $expression = $this->createStub(IExpressionBuilder::class);
         $expression->method('eq')->willReturn('');
-        $queryBuilder = $this->createMock(IQueryBuilder::class);
+        $queryBuilder = $this->createStub(IQueryBuilder::class);
         foreach (['select', 'from', 'where', 'setMaxResults'] as $method) {
             $queryBuilder->method($method)->willReturnSelf();
         }
@@ -139,11 +139,11 @@ class UserBackendTest extends TestCase {
                     $row = ['uid' => $uid, 'displayname' => $uid, 'password' => ''];
                 }
             }
-            $result = $this->createMock(IResult::class);
+            $result = $this->createStub(IResult::class);
             $result->method('fetch')->willReturn($row);
             return $result;
         });
-        $connection = $this->createMock(IDBConnection::class);
+        $connection = $this->createStub(IDBConnection::class);
         $connection->method('getQueryBuilder')->willReturn($queryBuilder);
         return $connection;
     }

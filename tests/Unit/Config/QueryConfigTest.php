@@ -15,7 +15,8 @@ use PHPUnit\Framework\TestCase;
 class QueryConfigTest extends TestCase {
     public function testReturnsDefaultQueryWhenConfigIsMissing(): void {
         $config = $this->createMock(IConfig::class);
-        $config->method('getSystemValue')
+        $config->expects($this->atLeastOnce())
+            ->method('getSystemValue')
             ->with(QueryConfig::KEY, [])
             ->willReturn([]);
 
@@ -30,7 +31,8 @@ class QueryConfigTest extends TestCase {
     public function testReturnsCustomWordPressUserQueryWhenConfigured(): void {
         $customQuery = 'SELECT user_pass AS password, user_login AS uid, user_login AS displayname, 1 AS enabled FROM custom_users WHERE user_login = :username';
         $config = $this->createMock(IConfig::class);
-        $config->method('getSystemValue')
+        $config->expects($this->atLeastOnce())
+            ->method('getSystemValue')
             ->with(QueryConfig::KEY, [])
             ->willReturn([
                 QueryConfig::KEY_GET_WORDPRESS_USER => $customQuery,
@@ -44,7 +46,8 @@ class QueryConfigTest extends TestCase {
     public function testReturnsCustomDisabledUsersQueryWhenConfigured(): void {
         $customQuery = 'SELECT user_login AS uid FROM custom_disabled_users WHERE user_login LIKE :search';
         $config = $this->createMock(IConfig::class);
-        $config->method('getSystemValue')
+        $config->expects($this->atLeastOnce())
+            ->method('getSystemValue')
             ->with(QueryConfig::KEY, [])
             ->willReturn([
                 QueryConfig::KEY_GET_DISABLED_USERS => $customQuery,
@@ -57,7 +60,8 @@ class QueryConfigTest extends TestCase {
 
     public function testReturnsDefaultWhenConfiguredQueryIsEmpty(): void {
         $config = $this->createMock(IConfig::class);
-        $config->method('getSystemValue')
+        $config->expects($this->atLeastOnce())
+            ->method('getSystemValue')
             ->with(QueryConfig::KEY, [])
             ->willReturn([
                 QueryConfig::KEY_SET_WORDPRESS_PASSWORD => '   ',
